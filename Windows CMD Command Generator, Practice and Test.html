@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<!--Windows CMD commands practice lab created by Stan Pieklo and Claude AI Sonet 5.5 on 12/23/26 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows CMD Command Generator, Practice and Test</title>
+<meta name="claude:search" content="A Windows Command Prompt (CMD) learning tool with four tabs, including a Paths tab that explains absolute and relative paths, drive letters and cd /d with a path resolver. Generate builds a ready-to-copy CMD command from a few options and explains every part. Practice gives typing challenges with hints. Build is a scored 20-question test with streak bonuses and a saved best score. Looks like a clean workbench with a terminal-style output bar. Similar to a command builder, cheat sheet or quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--mute:#5b6875;--line:#d3dae1;--accent:#0b6b5f;--accent-ink:#fff;--term:#14212c;--term-ink:#e4edf3;--t1:#7fd6c4;--t2:#f2c879;--t3:#9cc2ff;--t4:#f29fb3;--t5:#c3e88d;--warn-bg:#fff1e0;--warn-ink:#8a3b00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--panel:#18222b;--ink:#e6edf2;--mute:#93a3b0;--line:#2b3946;--accent:#5fd0bb;--accent-ink:#06211c;--term:#0a1117;--warn-bg:#3a2810;--warn-ink:#ffc588;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--panel:#18222b;--ink:#e6edf2;--mute:#93a3b0;--line:#2b3946;--accent:#5fd0bb;--accent-ink:#06211c;--term:#0a1117;--warn-bg:#3a2810;--warn-ink:#ffc588;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.mono,code,input,select{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+header{background:#14213d;color:#f4f7fb;padding:24px max(20px,calc((100% - 1120px)/2)) 18px}
+header h1{color:#f4f7fb}
+header .home,header .rst{background:rgba(255,255,255,.08);color:#f4f7fb;border-color:rgba(255,255,255,.28)}
+header .rst:hover{border-color:#f2c879}
+header .tabs button{background:rgba(255,255,255,.08);color:#f4f7fb;border-color:rgba(255,255,255,.28)}
+header .tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+header :focus-visible{outline-color:#7fd6c4}
+header .tabs{flex-wrap:wrap}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+header p{margin:0;color:#b8c4d9;max-width:60ch}
+main{max-width:1120px;margin:0 auto;padding:16px 20px 48px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;align-self:start}
+nav input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:.85rem;margin-bottom:8px}
+.cat{font-weight:700;font-size:.85rem;color:var(--mute);margin:12px 4px 4px}
+.tool{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:6px;font:inherit;font-size:.95rem;cursor:pointer}
+.tool:hover{background:var(--bg)}
+.tool[aria-current=true]{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.toollist{display:flex;flex-wrap:wrap;gap:4px}.cat{width:100%}.tool{width:auto;border:1px solid var(--line)}}
+section.work{min-width:0}
+.out{background:var(--term);color:var(--term-ink);border-radius:10px;padding:16px}
+.cmd{font-size:1rem;line-height:1.7;word-break:break-word;margin:0 0 12px;white-space:pre-wrap}
+.cmd .p0{color:var(--t1)}.cmd .p1{color:var(--t2)}.cmd .p2{color:var(--t3)}.cmd .p3{color:var(--t4)}.cmd .p4{color:var(--t5)}
+.cmd .ps{opacity:.6;user-select:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.copy{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.sudo{display:flex;gap:6px;align-items:center;font-size:.9rem;color:#b9c8d3}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:10px 14px;margin-top:14px;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.card h2{font-size:1.2rem;margin:0 0 2px}
+.card .d{color:var(--mute);margin:0 0 14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}
+label.f input[type=text],label.f select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:.9rem;width:100%}
+label.c{display:flex;gap:8px;align-items:center;font-size:.92rem;padding:4px 0}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.legend li{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:12px;align-items:baseline}
+.legend code{padding:2px 8px;border-radius:5px;background:var(--bg);border:1px solid var(--line);font-size:.85rem;word-break:break-all}
+@media (max-width:520px){.legend li{grid-template-columns:1fr;gap:2px}}
+.empty{color:var(--mute);font-size:.9rem}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin-top:18px}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;padding:8px 18px;border-radius:8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#practice{display:block;max-width:760px}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.pbar i{display:block;height:100%;background:var(--accent)}
+.pnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pnav button{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.pnav button.done{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pnav button[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.pq{font-size:1.35rem;line-height:1.3;margin:10px 0 16px}
+.term{display:flex;gap:8px;align-items:center;background:var(--term);border-radius:8px;padding:6px 6px 6px 14px}
+.term span{color:var(--t1);font-family:"JetBrains Mono",ui-monospace,monospace}
+.term input{flex:1;min-width:0;background:none;border:0;color:var(--term-ink);font-size:1rem;padding:8px 4px}
+.term input:focus-visible{outline:none}
+.term:focus-within{outline:2px solid var(--accent)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;padding:7px 14px;border-radius:6px;cursor:pointer}
+.acts button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.fb{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--bg);border-left:4px solid var(--line)}
+.fb.ok{border-left-color:var(--accent)}
+.fb.no{border-left-color:#d97a1c}
+.fb code{word-break:break-all}
+#quiz{display:block;max-width:760px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mute);font-size:.9rem}
+.stats b{color:var(--ink)}
+.tray{min-height:54px;background:var(--term);border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tray .chip{background:var(--bg)}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{text-align:left;font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--accent);border-width:2px;font-weight:700}
+.opt.wrong{border-color:#d97a1c;border-width:2px}
+.big{font-size:3.4rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.brk div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--mute);font-size:.88rem}
+.brk b{display:block;color:var(--ink);font-size:1.2rem}
+.miss{margin:8px 0 0;padding-left:18px}
+.miss li{margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.home,.rst{font:inherit;font-size:.9rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+.rst:hover{border-color:#d97a1c}
+.ov{position:fixed;inset:0;background:rgba(5,10,15,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.dlg{background:var(--panel);color:var(--ink);border-radius:12px;padding:22px;max-width:420px;width:100%;border:1px solid var(--line)}
+.dlg h2{margin:0 0 8px;font-size:1.25rem}
+.dlg p{margin:0 0 18px;color:var(--mute)}
+.dlg .acts{margin:0;justify-content:flex-end}
+.dlg .acts button.danger{background:#c4501b;border-color:#c4501b;color:#fff;font-weight:700}
+.grp{display:flex;gap:8px}
+.home{cursor:pointer}
+.dlg .acts a.go{font:inherit;font-weight:700;padding:7px 14px;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;border:1px solid var(--accent)}
+#paths{display:block;max-width:760px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:6px}
+.two>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+pre.tree{background:var(--term);color:var(--term-ink);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:10px 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><a class="home" id="home" href="https://cybit-prof.github.io" target="_blank" rel="noopener">Home</a><span class="grp"><button type="button" class="home" id="theme" aria-pressed="false">Dark mode</button><button type="button" class="rst" id="reset">Reset</button></span></div>
+<h1>Generate, practice and test Windows CMD commands</h1>
+<p>Build a ready-to-run command from a few options and see what every part does. Then type commands from scratch in practice challenges, and take a scored test to check what you remember.</p>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-build" aria-selected="true">Generate</button><button type="button" role="tab" id="tab-paths" aria-selected="false">Paths</button><button type="button" role="tab" id="tab-practice" aria-selected="false">Practice</button><button type="button" role="tab" id="tab-quiz" aria-selected="false">Build</button></div>
+</header>
+<main id="build">
+<nav aria-label="Tasks"><input type="search" id="q" placeholder="Search tasks" aria-label="Search tasks"><div id="list" class="toollist"></div></nav>
+<section class="work">
+<div class="out">
+<pre class="cmd mono" id="cmd" aria-live="polite"></pre>
+<div class="bar"><button class="copy" id="copy" type="button">Copy command</button><label class="sudo" hidden><input type="checkbox" id="sudo"></label></div>
+</div>
+<div id="warn"></div>
+<div class="card"><h2 id="title"></h2><p class="d" id="desc"></p><div class="fields" id="fields"></div></div>
+<div class="card"><h2>What each part does</h2><ul class="legend" id="legend"></ul></div>
+</section>
+</main>
+<main id="practice" hidden><div id="pbox"></div></main>
+<main id="quiz" hidden><div id="qbox"></div></main>
+<main id="paths" hidden><div id="pathbox"></div></main>
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">Reset everything?</h2><p>This clears your practice progress, your best test score, any test in progress, and the options you set in the generator. It cannot be undone.</p><div class="acts"><button type="button" id="rc">Cancel</button><button type="button" class="danger" id="rok">Reset everything</button></div></div></div>
+<div class="ov" id="ov2" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt2"><h2 id="dt2">Leave this page?</h2><p>You are about to go to cybit-prof.github.io, which opens in a new tab. Your progress here stays saved in this browser, but anything you were halfway through typing is not kept.</p><div class="acts"><button type="button" id="hc">Stay here</button><a class="go" id="hgo" href="https://cybit-prof.github.io" target="_blank" rel="noopener">Go to home</a></div></div></div>
+<script>
+const q=s=>/^[\w@%+=:,.\\\/*?-]+$/.test(s)?s:'"'+s.replace(/"/g,'')+'"';
+const pq=q;
+const T=(id,label,ph,def)=>({id,label,t:'text',ph:ph||'',def:def||''});
+const S=(id,label,opts,def)=>({id,label,t:'select',opts,def:def===undefined?opts[0][0]:def});
+const C=(id,label,def)=>({id,label,t:'check',def:!!def});
+const sw=(o,c,t,n)=>{if(c)o.push([t,n])};
+const pathKind=p=>/^[A-Za-z]:[\\\/]/.test(p)?'An absolute path: it starts with a drive letter and a backslash, so it works from anywhere on that drive.':/^[A-Za-z]:/.test(p)?'A drive letter with no backslash means the current folder on that drive.':/^\\\\/.test(p)?'A network (UNC) path. cd cannot enter these; use pushd instead.':/^\\/.test(p)?'A rooted path: it starts at the root of the current drive.':/^%/.test(p)?'A path that starts with an environment variable. %USERPROFILE% is your home folder.':p[0]==='~'?'CMD does not know ~. This is treated as a folder named ~, so cd will fail. Use %USERPROFILE% for your home folder.':'A relative path: it starts from the folder you are in now.';
+const G=[
+{id:'cd',cat:'Files',name:'Change folder',desc:'Move around the filesystem. The command is cd (also written chdir). To see your own path in the command box above, set \u201cGo to\u201d to \u201cA path I type\u201d, then type the path in the Path box. The Paths tab explains absolute and relative paths.',
+fields:[S('t','Go to',[['path','A path I type'],['home','My home folder'],['parent','Up one level'],['up2','Up two levels'],['root','The root of the current drive'],['drive','Another drive (just the drive letter)'],['show','Just show where I am']]),T('p','Path: select \u201cA path I type\u201d in Go to, then type it here and it appears in the command box above','C:\\Users\\alice\\Documents','C:\\Users\\alice\\Documents'),C('d','Also switch drive when the path is on another one (/d)'),T('dl','Drive letter (for \u201cAnother drive\u201d)','D','D')],
+build:v=>{const t=v.t;if(t==='drive'){const L=((v.dl||'D').trim()[0]||'D').toUpperCase();return[[L+':','A drive letter and a colon, typed on its own, switches to that drive. It is not a cd command.']]}
+const o=[['cd','Changes the current folder. Also written chdir. With nothing after it, cd prints the folder you are in.']];if(t==='show')return o;
+const dd=()=>{if(v.d)o.push(['/d','Lets cd change the drive as well. Without it, cd to a path on another drive only changes that drive\u2019s remembered folder and leaves you where you are.'])};
+if(t==='path'){dd();const p=v.p||'.';o.push([pq(p),pathKind(p)])}else if(t==='home'){dd();o.push(['%USERPROFILE%','Your home folder, such as C:\\Users\\alice. CMD swaps the name for the real path.'])}else if(t==='parent')o.push(['..','The parent folder, one level up.']);else if(t==='up2')o.push(['..\\..','Two levels up. Each .. climbs one folder.']);else o.push(['\\','The root of the current drive, such as C:\\.']);return o}},
+{id:'dir',cat:'Files',name:'List files',desc:'Show what is in a folder with dir. Every option is optional.',
+fields:[T('p','Folder or pattern (optional)','C:\\Logs\\*.log'),S('t','Show',[['','Files and folders (hidden ones not shown)'],['all','Everything, including hidden and system items'],['d','Folders only'],['-d','Files only'],['h','Hidden items only']]),S('o','Sort by',[['','Default order'],['n','Name'],['-s','Size, largest first'],['s','Size, smallest first'],['d','Date, oldest first'],['-d','Date, newest first'],['e','Extension']]),C('s','Include subfolders'),C('b','Names only (bare format)')],
+build:v=>{const o=[['dir','Lists files and folders. Free space is shown at the bottom.']];if(v.p)o.push([pq(v.p),'The folder or files to list. * matches any characters and ? matches one.']);
+if(v.t==='all')o.push(['/a','Shows all items, including hidden and system ones.']);else if(v.t){const N={d:'Only folders.','-d':'Only files, no folders.',h:'Only hidden items.'};o.push(['/a:'+v.t,'Attribute filter. '+N[v.t]])}
+if(v.o){const N={n:'Name, A to Z.','-s':'Size, largest first. A minus sign reverses the order.',s:'Size, smallest first.',d:'Date, oldest first.','-d':'Date, newest first.',e:'File extension, A to Z.'};o.push(['/o:'+v.o,'Sorts the list. '+N[v.o]])}
+sw(o,v.s,'/s','Also lists everything inside subfolders.');sw(o,v.b,'/b','Bare format: names only, with no sizes or dates. Together with /s it prints full paths.');return o}},
+{id:'tree',cat:'Files',name:'Draw a folder tree',desc:'Draw the folders (and optionally files) as a tree, which is handy for seeing how paths nest.',
+fields:[T('p','Folder (optional)','C:\\Projects'),C('f','Include files',1),C('a','Use plain ASCII lines (/a)')],
+build:v=>{const o=[['tree','Draws the folder structure as a tree.']];if(v.p)o.push([pq(v.p),'The folder to start from. The default is the current folder.']);sw(o,v.f,'/f','Shows the files as well as the folders.');sw(o,v.a,'/a','Uses plain characters instead of line-drawing ones, which suits files you will paste elsewhere.');return o}},
+{id:'new',cat:'Files',name:'Create a file or folder',desc:'Make a new folder, or a new empty file.',
+warn_if:v=>v.t==='file'?'If the file already exists, this empties it.':'',
+fields:[S('t','Type',[['folder','Folder'],['file','Empty file']]),T('n','Name','Reports')],
+build:v=>{const n=v.n||'NAME';if(v.t==='file')return[['type','Prints a file.'],['nul','nul is an empty device with nothing to print.'],['>','Sends the output into a file, replacing it. With nothing to print, that makes an empty file.'],[pq(n),'The new file name.']];return[['mkdir','Makes a new folder. Also written md. It creates any missing parent folders too.'],[pq(n),'The new folder name or path.']]}},
+{id:'cp',cat:'Files',name:'Copy files',desc:'Copy one or more files. If the destination is a folder that exists, the file keeps its name inside it. copy does not copy folders: use xcopy or robocopy for that.',
+fields:[T('s','Source','report.txt'),T('d','Destination','Backup'),C('y','Overwrite without asking (/y)'),C('v','Check the copy afterwards (/v)')],
+build:v=>{const o=[['copy','Copies files.']];o.push([pq(v.s||'SOURCE'),'What to copy. Wildcards such as *.txt work.']);o.push([pq(v.d||'DEST'),'Where it goes.']);sw(o,v.y,'/y','Overwrites existing files without asking. Otherwise copy asks first.');sw(o,v.v,'/v','Verifies that the new copy was written correctly.');return o}},
+{id:'xcopy',cat:'Files',name:'Copy a folder (xcopy)',desc:'Copy a folder and what is inside it. xcopy is older than robocopy but simpler.',
+warn_if:v=>v.i?'':'Without /i, xcopy stops to ask whether the destination is a file or a folder.',
+fields:[T('s','Folder to copy','Photos'),T('d','Destination','D:\\Backup\\Photos'),C('e','Include subfolders, even empty ones (/e)',1),C('i','Treat the destination as a folder (/i)',1),C('y','Overwrite without asking (/y)',1),C('h','Include hidden and system files (/h)')],
+build:v=>{const o=[['xcopy','Copies files and whole folder trees.']];o.push([pq(v.s||'SOURCE'),'What to copy.']);o.push([pq(v.d||'DEST'),'Where it goes.']);sw(o,v.e,'/e','Copies subfolders too, including empty ones. /s does the same but skips empty folders.');sw(o,v.i,'/i','If the destination does not exist, assume it is a folder and create it.');sw(o,v.y,'/y','Overwrites existing files without asking.');sw(o,v.h,'/h','Also copies hidden and system files.');return o}},
+{id:'robo',cat:'Files',name:'Copy or mirror a folder (robocopy)',desc:'The robust copier built into Windows. It retries when files are busy, and it can mirror one folder onto another. Exit codes below 8 mean success, even though 1 means files were copied.',
+warn_if:v=>v.m==='/mir'?'Mirror deletes files in the destination that are not in the source. Tick \u201cPreview only\u201d first to see what it would do.':'',
+fields:[T('s','Source folder','C:\\Data'),T('d','Destination folder','D:\\Backup'),S('m','Mode',[['/e','Copy everything, including empty folders (/e)'],['/mir','Mirror: make the destination match the source (/mir)']]),T('r','Retries for a locked file','3','3'),T('w','Seconds between retries','5','5'),C('l','Preview only, copy nothing (/l)',1)],
+build:v=>{const o=[['robocopy','Robust file copy. Note that the source and destination are folders, not files.']];o.push([pq(v.s||'SOURCE'),'The folder to copy from.']);o.push([pq(v.d||'DEST'),'The folder to copy to.']);o.push([v.m,v.m==='/e'?'Copies all subfolders, including empty ones.':'Makes the destination identical to the source, deleting extras.']);if(v.r!=='')o.push(['/r:'+(v.r||0),'How many times to retry a file that is locked. The default is a million, which can look like a hang.']);if(v.w!=='')o.push(['/w:'+(v.w||0),'Seconds to wait between retries. The default is 30.']);sw(o,v.l,'/l','List only: shows what would be copied or deleted but changes nothing.');return o}},
+{id:'mv',cat:'Files',name:'Move files',desc:'Move a file or folder to a new place. move can also rename a folder.',
+fields:[T('s','Source','report.txt'),T('d','Destination','Archive'),C('y','Overwrite without asking (/y)')],
+build:v=>{const o=[['move','Moves files and folders.']];o.push([pq(v.s||'SOURCE'),'What to move.']);o.push([pq(v.d||'DEST'),'The new folder or name.']);sw(o,v.y,'/y','Overwrites an existing file without asking.');return o}},
+{id:'ren',cat:'Files',name:'Rename a file',desc:'Give a file or folder a new name. The command is ren (also written rename).',
+fields:[T('p','Current name','old.txt'),T('n','New name','new.txt')],
+build:v=>[['ren','Renames a file or folder. Also written rename.'],[pq(v.p||'OLD'),'The item to rename.'],[pq(v.n||'NEW'),'The new name only, not a path. ren cannot move files.']]},
+{id:'rm',cat:'Files',name:'Delete files',desc:'Delete files with del (also written erase). It never deletes folders; use the Delete a folder task for that.',
+warn_if:v=>v.c==='/p'?'':'Without /p, files are deleted straight away. They do not go to the Recycle Bin.',
+fields:[T('p','File or pattern','Temp\\*.tmp'),S('c','Confirmation',[['/p','Ask before each file (/p)'],['','Only the usual question for wildcards'],['/q','Never ask (/q)']],'/p'),C('f','Also delete read-only files (/f)'),C('s','Also delete matches in subfolders (/s)')],
+build:v=>{const o=[['del','Deletes files. Also written erase. If you name a folder, it deletes the files in it.']];o.push([pq(v.p||'FILE'),'What to delete. Wildcards such as *.tmp work.']);if(v.c==='/p')o.push(['/p','Asks Delete (Y/N)? for every file.']);else if(v.c==='/q')o.push(['/q','Quiet mode: no question, even for *.* wildcards.']);sw(o,v.f,'/f','Forces deletion of read-only files.');sw(o,v.s,'/s','Also deletes matching files in subfolders and lists each one.');return o}},
+{id:'rd',cat:'Files',name:'Delete a folder',desc:'Remove a folder with rmdir (also written rd). Without /s it only removes an empty folder.',
+warn_if:v=>v.s&&v.q?'This deletes the folder and everything inside it immediately, with no question and no Recycle Bin.':v.s?'You will be asked once before the folder and everything inside it are deleted. They do not go to the Recycle Bin.':'',
+fields:[T('p','Folder','Old'),C('s','Delete everything inside it too (/s)'),C('q','Do not ask first (/q)')],
+build:v=>{const o=[['rmdir','Removes a folder. Also written rd.']];o.push([pq(v.p||'FOLDER'),'The folder to remove.']);sw(o,v.s,'/s','Removes the folder together with all files and subfolders in it.');sw(o,v.q,'/q','Quiet mode: does not ask for confirmation. Only works together with /s.');return o}},
+{id:'attr',cat:'Files',name:'Hide or protect a file',desc:'Change a file\u2019s attributes with attrib. Hidden files only show in dir when you use /a.',
+fields:[S('a','Do this',[['+h','Hide it'],['-h','Unhide it'],['+r','Make it read-only'],['-r','Make it writable again']]),T('p','File','secret.txt')],
+build:v=>{const N={'+h':'Sets the hidden attribute.','-h':'Clears the hidden attribute.','+r':'Sets the read-only attribute.','-r':'Clears the read-only attribute.'};return[['attrib','Shows or changes file attributes.'],[v.a,N[v.a]],[pq(v.p||'FILE'),'The file to change.']]}},
+{id:'type',cat:'Content',name:'Read a file',desc:'Show a text file in the window.',
+fields:[T('p','File','server.log'),S('m','Show',[['type','Everything at once (type)'],['more','One screen at a time (more)']])],
+build:v=>[[v.m,v.m==='type'?'Prints the whole file.':'Shows the file one screen at a time. Press Space for the next screen and q to quit.'],[pq(v.p||'FILE'),'The file to read.']]},
+{id:'echo',cat:'Content',name:'Write text',desc:'Show text on screen, or write it into a file. A space before > becomes part of the text in the file.',
+warn_if:v=>/[&|<>^]/.test(v.t||'')?'The characters & | < > ^ have special meaning in CMD. Put ^ in front of one to print it, for example ^&.':'',
+fields:[T('t','Text','Hello from CMD','Hello from CMD'),S('m','Send it to',[['','The screen'],['>','A file (replaces it)'],['>>','The end of a file']],'>'),T('f','File','greeting.txt','greeting.txt')],
+build:v=>{const o=[['echo','Prints text.'],[v.t||'TEXT','The text. Do not add quotes: they would be printed too.']];if(v.m==='>'){o.push(['>','Writes the output into a file, replacing what was there.']);o.push([pq(v.f||'FILE'),'The file to write.'])}else if(v.m==='>>'){o.push(['>>','Adds the output to the end of a file, creating it if needed.']);o.push([pq(v.f||'FILE'),'The file to add to.'])}return o}},
+{id:'redir',cat:'Content',name:'Save or copy any output',desc:'Keep what a command prints: save it in a file or put it on the clipboard.',
+fields:[T('c','The command','dir C:\\Logs','dir C:\\Logs'),S('m','Send its output to',[['>','A file (replaces it)'],['>>','The end of a file'],['clip','The clipboard']]),T('f','File','list.txt','list.txt')],
+build:v=>{const o=[[v.c||'COMMAND','The command whose output you want to keep.']];if(v.m==='clip'){o.push(['|','Passes the output to the next command.']);o.push(['clip','Puts the text on the clipboard.'])}else{o.push([v.m,v.m==='>'?'Writes the output into a file, replacing it.':'Adds the output to the end of a file.']);o.push([pq(v.f||'FILE'),'The file to write.'])}return o}},
+{id:'fs',cat:'Search',name:'Search inside files',desc:'Find lines that contain text. The command is findstr, CMD\u2019s version of grep.',
+warn_if:v=>!v.lit&&/\s/.test(v.pat||'')?'A space in the search text means \u201cor\u201d: findstr looks for either word. Tick \u201cExact phrase\u201d to search for the whole phrase.':'',
+fields:[T('pat','Search for','error','error'),T('p','In file(s)','*.log','*.log'),C('i','Ignore upper and lower case (/i)',1),C('n','Show line numbers (/n)'),C('s','Include subfolders (/s)'),C('v','Show lines that do not match (/v)'),C('m','Only show file names (/m)'),C('lit','Exact phrase (/c:)')],
+build:v=>{const o=[['findstr','Searches text in files. Like grep.']];sw(o,v.i,'/i','Ignores case.');sw(o,v.n,'/n','Puts the line number before each match.');sw(o,v.s,'/s','Searches matching files in subfolders too.');sw(o,v.v,'/v','Shows lines that do NOT contain the text.');sw(o,v.m,'/m','Prints only the names of files that contain a match.');
+const pat=v.pat||'PATTERN';if(v.lit)o.push(['/c:"'+pat.replace(/"/g,'')+'"','Searches for this exact phrase, spaces included.']);else o.push([q(pat),'The text to find. A space between words means \u201cthis word or that word\u201d.']);o.push([pq(v.p||'*.*'),'The files to search. Wildcards work.']);return o}},
+{id:'where',cat:'Search',name:'Find files by name',desc:'Look for files by name anywhere under a folder.',
+fields:[T('d','Search in','C:\\Users','C:\\Users'),T('n','File name or pattern','*.pdf','*.pdf')],
+build:v=>[['where','Finds files by name.'],['/r','Searches the folder and all its subfolders (recursive). The folder comes next.'],[pq(v.d||'.'),'Where to start looking.'],[pq(v.n||'PATTERN'),'The name to look for. * matches any characters.']]},
+{id:'old',cat:'Search',name:'List old files',desc:'List files that have not changed for a number of days. It only prints names, so it is safe to run.',
+fields:[T('p','Folder','C:\\Logs','C:\\Logs'),T('m','Name pattern','*.log','*.log'),T('n','Older than (days)','30','30'),C('s','Include subfolders',1)],
+build:v=>{const o=[['forfiles','Runs a command on each matching file. With no command given, it just prints each file name.']];o.push(['/p','The folder to look in comes next.']);o.push([pq(v.p||'.'),'The folder.']);o.push(['/m','The name pattern comes next.']);o.push([pq(v.m||'*'),'Which names to match.']);sw(o,v.s,'/s','Also looks in subfolders.');o.push(['/d','Selects by date. A minus sign before the number means \u201cthis many days ago or older\u201d.']);o.push(['-'+(v.n||30),'Days.']);return o}},
+{id:'tl',cat:'Processes',name:'List processes',desc:'See the programs that are running.',
+fields:[T('n','Only this program (optional)','notepad.exe'),S('v','Details',[['','Standard'],['/v','Verbose (status, user, window title)'],['/svc','Services running in each process']]),S('f','Format',[['','Table'],['csv','CSV'],['list','List']])],
+build:v=>{const o=[['tasklist','Lists running processes.']];if(v.n){o.push(['/fi','Filter: only show processes that match the test that follows.']);o.push(['"imagename eq '+v.n.replace(/"/g,'')+'"','The test: the program\u2019s file name equals this.'])}if(v.v)o.push([v.v,v.v==='/v'?'Adds status, user name and window title.':'Shows which services run inside each process.']);if(v.f){o.push(['/fo','Output format comes next.']);o.push([v.f,'The format.'])}return o}},
+{id:'tk',cat:'Processes',name:'Stop a process',desc:'End a program by name or process ID with taskkill.',
+warn_if:v=>v.f?'Force ends the program at once, without letting it save its work.':'',
+fields:[S('by','It is a',[['/im','Program name'],['/pid','Process ID']]),T('t','Name or ID','notepad.exe','notepad.exe'),C('f','Force it (/f)'),C('c','Also end programs it started (/t)')],
+build:v=>{const o=[['taskkill','Ends processes.']];o.push([v.by,v.by==='/pid'?'The process ID comes next. Find it with tasklist.':'The program\u2019s file name comes next, such as notepad.exe.']);o.push([pq(v.t||'TARGET'),'The name or ID.']);sw(o,v.f,'/f','Forces the process to end.');sw(o,v.c,'/t','Ends the whole tree: the process and the ones it started.');return o}},
+{id:'svc',cat:'Processes',name:'Manage a service',desc:'Check, start or stop a Windows service.',
+warn_if:v=>v.a!=='query'?'Starting and stopping services needs an administrator Command Prompt.':'',
+fields:[S('a','Action',[['query','Show status'],['start','Start'],['stop','Stop']]),T('n','Service name','Spooler','Spooler')],
+build:v=>{const n=pq(v.n||'NAME');if(v.a==='query')return[['sc','Service Control: works with Windows services.'],['query','Shows the status of a service.'],[n,'The service name.']];return[['net','The classic command for services, shares and users.'],[v.a,v.a==='start'?'Starts the service.':'Stops the service.'],[n,'The service name.']]}},
+{id:'sys',cat:'System',name:'Computer details',desc:'Quick facts about this computer: memory, disk space, the computer name, who you are and the Windows version.',
+warn_if:v=>v.c==='disk'?'fsutil needs an administrator Command Prompt.':v.c==='mem'?'The memory search text matches English versions of Windows.':'',
+fields:[S('c','Show',[['mem','Memory use'],['disk','Free disk space'],['systeminfo','Everything (systeminfo)'],['hostname','Computer name'],['whoami','Who I am'],['ver','Windows version']]),T('d','Drive (for disk space)','C:','C:')],
+build:v=>{const c=v.c;if(c==='mem')return[['systeminfo','Prints details about this computer. It takes a few seconds.'],['|','Passes the output on.'],['findstr','Keeps only matching lines.'],['/c:"Physical Memory"','The exact phrase. It matches the total and available physical memory lines.']];if(c==='disk')return[['fsutil','File system utility.'],['volume','Works on volumes.'],['diskfree','Shows free and total space.'],[pq(v.d||'C:'),'The drive.']];const N={systeminfo:'Prints details about this computer.',hostname:'Prints the computer name.',whoami:'Prints the current user, as DOMAIN\\name.',ver:'Prints the Windows version.'};return[[c,N[c]]]}},
+{id:'env',cat:'System',name:'Environment variables',desc:'Look at or set named values such as PATH or USERPROFILE. Wrap a name in percent signs to use its value.',
+warn_if:v=>v.a==='setx'?'setx does not change the window you are in. Open a new Command Prompt to see the new value.':v.a==='setw'?'This value disappears when you close the window.':'',
+fields:[S('a','Do this',[['echo','Show one variable'],['set','List variables'],['setw','Set one for this window only'],['setx','Save one permanently']]),T('n','Variable name','PATH','PATH'),T('v','Value (when setting)','hello','hello')],
+build:v=>{const n=v.n||'NAME',x=v.v||'VALUE';if(v.a==='echo')return[['echo','Prints text.'],['%'+n+'%','Percent signs around a name are replaced by its value.']];if(v.a==='set'){const o=[['set','With nothing after it, lists every variable.']];if(v.n)o.push([n,'Lists only the variables whose names start with this.']);return o}if(v.a==='setw')return[['set','Creates or changes a variable.'],[n+'='+x,'NAME=value, with no spaces around the equals sign. It lasts until you close this window.']];return[['setx','Saves a variable for your user account.'],[n,'The variable name.'],[q(x),'The value.']]}},
+{id:'ping',cat:'Network',name:'Ping a computer',desc:'Check that another computer answers. On Windows, ping stops after 4 tries unless you say otherwise.',
+warn_if:v=>v.t?'ping -t never stops by itself. Press Ctrl+C to stop it.':'',
+fields:[T('h','Computer or address','example.com','example.com'),T('n','How many times','4','4'),C('t','Keep going until I stop it (-t)'),C('v4','IPv4 only (-4)')],
+build:v=>{const o=[['ping','Sends test packets and waits for replies.']];if(v.t)o.push(['-t','Pings until you press Ctrl+C.']);else o.push(['-n','The number of tries comes next.'],[String(v.n||4),'How many echo requests to send.']);sw(o,v.v4,'-4','Uses IPv4 only.');o.push([pq(v.h||'HOST'),'Who to test.']);return o}},
+{id:'ip',cat:'Network',name:'Network settings',desc:'Show this computer\u2019s network addresses, or reset parts of them.',
+warn_if:v=>v.a==='/release'?'/release drops your IP address, so you lose the network until you run ipconfig /renew.':'',
+fields:[S('a','Do this',[['','Short summary'],['/all','Full details'],['/displaydns','Show the DNS cache'],['/flushdns','Clear the DNS cache'],['/release','Release the IP address'],['/renew','Ask for a new IP address']])],
+build:v=>{const N={'/all':'Shows every adapter, MAC addresses, DHCP and DNS servers.','/displaydns':'Shows names this computer remembers.','/flushdns':'Clears remembered names, which fixes some stale-address problems.','/release':'Gives up the current IP address.','/renew':'Asks the network for an IP address.'};const o=[['ipconfig','Shows network settings.']];if(v.a)o.push([v.a,N[v.a]]);return o}},
+{id:'arp',cat:'Network',name:'Local neighbors (arp)',desc:'The ARP table maps IP addresses on your local network to hardware (MAC) addresses.',
+warn_if:v=>v.a!=='-a'?'Changing the ARP table needs an administrator Command Prompt.':'',
+fields:[S('a','Do this',[['-a','Show the table'],['-d','Delete an entry'],['-s','Add a fixed entry']]),T('ip','IP address (optional when showing)','192.168.1.1'),T('mac','MAC address (when adding)','aa-bb-cc-dd-ee-ff','aa-bb-cc-dd-ee-ff')],
+build:v=>{const o=[['arp','Works with the ARP table of this computer.']];if(v.a==='-a'){o.push(['-a','Displays the current entries.']);if(v.ip)o.push([pq(v.ip),'Only show the entry for this address.'])}else if(v.a==='-d'){o.push(['-d','Deletes an entry.']);o.push([pq(v.ip||'*'),v.ip?'The address to delete.':'* deletes every entry.'])}else{o.push(['-s','Adds a fixed entry that stays until you reboot.']);o.push([pq(v.ip||'IP'),'The IP address.']);o.push([pq(v.mac||'MAC'),'The matching MAC address, with dashes.'])}return o}},
+{id:'tr',cat:'Network',name:'Trace the route',desc:'List the routers between this computer and another one.',
+fields:[T('h','Destination','example.com','example.com'),C('d','Do not look up names, which is faster (-d)',1),T('m','Maximum hops (optional)','','')],
+build:v=>{const o=[['tracert','Traces the route to a destination.']];sw(o,v.d,'-d','Shows addresses only, without looking up names.');if(v.m)o.push(['-h','The maximum number of hops comes next.'],[v.m,'Gives up after this many routers.']);o.push([pq(v.h||'HOST'),'The destination.']);return o}},
+{id:'ns',cat:'Network',name:'Look up a name',desc:'Ask a DNS server for the address behind a name.',
+fields:[T('h','Name','example.com','example.com'),T('s','DNS server (optional)','8.8.8.8')],
+build:v=>{const o=[['nslookup','Looks up DNS records.'],[pq(v.h||'NAME'),'The name to look up.']];if(v.s)o.push([pq(v.s),'Ask this DNS server instead of your default one.']);return o}},
+{id:'nst',cat:'Network',name:'Connections and ports',desc:'See which ports are open and which connections exist, with the process that owns each.',
+warn_if:v=>v.b?'The -b option needs an administrator Command Prompt.':'',
+fields:[C('a','All connections and listening ports (-a)',1),C('n','Show numbers, not names (-n)',1),C('o','Show the process ID (-o)',1),C('b','Show the program name (-b)'),T('port','Only lines with this port (optional)','443')],
+build:v=>{const o=[['netstat','Shows network connections.']];sw(o,v.a,'-a','Includes ports that are only listening.');sw(o,v.n,'-n','Shows addresses and ports as numbers, which is faster.');sw(o,v.o,'-o','Adds the ID of the owning process. Match it to tasklist.');sw(o,v.b,'-b','Adds the program name for each connection.');if(v.port){o.push(['|','Passes the output on.']);o.push(['findstr','Keeps only matching lines.']);o.push([':'+String(v.port).replace(/\W/g,''),'The port, with a colon so it matches ports and not other numbers.'])}return o}},
+{id:'curl',cat:'Network',name:'Download from the web',desc:'Fetch a page or save a file. curl.exe is built into Windows 10 and later.',
+fields:[T('u','Address','https://example.com/file.zip','https://example.com/file.zip'),T('o','Save as (optional)','file.zip','file.zip'),C('L','Follow redirects (-L)'),C('I','Headers only (-I)')],
+build:v=>{const o=[['curl','Transfers data from a URL.']];sw(o,v.L,'-L','Follows redirects to the final address.');sw(o,v.I,'-I','Fetches only the headers, not the body.');if(v.o)o.push(['-o','The file to save to comes next.'],[pq(v.o),'The output file.']);o.push([pq(v.u||'URL'),'The address.']);return o}},
+{id:'tar',cat:'Archives',name:'Zip and unzip',desc:'Windows has tar built in. It makes and unpacks .zip, .tar and .tar.gz files.',
+fields:[S('a','Do this',[['c','Create an archive'],['x','Extract an archive']]),T('f','Archive','backup.zip','backup.zip'),T('s','Folder or files to add (when creating)','project','project'),T('t','Extract into this folder (optional)','Restore')],
+build:v=>{const o=[['tar','The built-in archive tool.']];if(v.a==='c'){o.push(['-a','Chooses the format from the file extension: .zip, .tar.gz and so on. Leave it out for a plain .tar.']);o.push(['-c','Creates a new archive.'])}else o.push(['-x','Extracts an archive.']);o.push(['-f','The archive file name comes next.']);o.push([pq(v.f||'ARCHIVE'),'The archive.']);if(v.a==='c')o.push([pq(v.s||'SOURCE'),'What to put in it.']);else if(v.t)o.push(['-C','Extract into this folder. It must already exist.'],[pq(v.t),'The folder.']);return o}},
+{id:'help',cat:'Help',name:'Get help',desc:'Read the built-in help for a command.',
+fields:[S('m','Use',[['help','help COMMAND'],['/?','COMMAND /? (full details)']]),T('c','Command','xcopy','xcopy')],
+build:v=>{if(v.m==='help'){const o=[['help','Shows built-in help. With nothing after it, lists the built-in commands.']];if(v.c)o.push([pq(v.c),'The command to read about.']);return o}return[[pq(v.c||'COMMAND'),'The command.'],['/?','Shows its built-in help. Works for almost every command.']]}}
+];
+const vals={};G.forEach(g=>{vals[g.id]={};g.fields.forEach(f=>vals[g.id][f.id]=f.def)});
+let cur=G[0],sudo=false;
+const $=id=>document.getElementById(id);
+function mk(tag,props,kids){const e=document.createElement(tag);Object.assign(e,props||{});(kids||[]).forEach(k=>e.append(k));return e}
+function list(){const box=$('list'),term=$('q').value.toLowerCase();box.textContent='';let last='';
+G.filter(g=>(g.name+g.cat+g.desc).toLowerCase().includes(term)).forEach(g=>{if(g.cat!==last){last=g.cat;box.append(mk('div',{className:'cat',textContent:g.cat}))}
+const b=mk('button',{className:'tool',type:'button',textContent:g.name});b.setAttribute('aria-current',g===cur);b.onclick=()=>{cur=g;list();form();render()};box.append(b)});
+if(!box.children.length)box.append(mk('div',{className:'empty',textContent:'No task matches that search.'}))}
+function form(){$('title').textContent=cur.name;$('desc').textContent=cur.desc;const box=$('fields');box.textContent='';
+cur.fields.forEach(f=>{const v=vals[cur.id];let el;
+if(f.t==='check'){el=mk('input',{type:'checkbox',checked:v[f.id]});el.onchange=()=>{v[f.id]=el.checked;render()};box.append(mk('label',{className:'c'},[el,f.label]))}
+else{if(f.t==='select'){el=mk('select');f.opts.forEach(o=>el.append(mk('option',{value:o[0],textContent:o[1]})));el.value=v[f.id]}else{el=mk('input',{type:'text',placeholder:f.ph,value:v[f.id],spellcheck:false,autocapitalize:'off',autocomplete:'off'})}
+el.oninput=el.onchange=()=>{v[f.id]=el.value;if(cur.id==='cd'){const want={p:'path',dl:'drive'}[f.id];if(want&&v.t!==want){v.t=want;const sl=box.querySelector('select');if(sl)sl.value=want}}render()};box.append(mk('label',{className:'f'},[f.label,el]))}})}
+function render(){const v=vals[cur.id];const parts=cur.build(v);const cmd=$('cmd');cmd.textContent='';
+if(sudo)cmd.append(mk('span',{className:'p1',textContent:'sudo '}));
+cmd.append(mk('span',{className:'ps',textContent:'C:\\> '}));
+parts.forEach((p,i)=>{if(p[2])return;if(p[0]==='|'){cmd.append(mk('span',{className:'ps',textContent:'| '}));return}cmd.append(mk('span',{className:'p'+(i%5),textContent:p[0]+' '}))});
+const lg=$('legend');lg.textContent='';if(sudo)lg.append(mk('li',{},[mk('code',{textContent:'sudo'}),mk('span',{textContent:'Runs the command with administrator rights.'})]));
+parts.forEach(p=>lg.append(mk('li',{},[mk('code',{textContent:p[0]}),mk('span',{textContent:p[1]})])));
+const w=cur.warn||(cur.warn_if&&cur.warn_if(v));$('warn').textContent='';if(w)$('warn').append(mk('div',{className:'warn',textContent:w}))}
+function plain(){return $('cmd').textContent.replace(/^(sudo )?C:\\> /,'$1').replace(/\s+$/,'')}
+$('copy').onclick=async()=>{const t=plain();try{await navigator.clipboard.writeText(t)}catch(e){const a=mk('textarea',{value:t});document.body.append(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+const b=$('copy');b.textContent='Copied';setTimeout(()=>b.textContent='Copy command',1400)};
+$('sudo').onchange=e=>{sudo=e.target.checked;render()};
+$('q').oninput=list;
+list();form();render();
+
+/* ---------- Practice ---------- */
+const X=(n,...al)=>[x=>[n,...al].some(a=>x.l[0]===a.toLowerCase()),'Start with the '+n+' command.'];
+const SWt=(s,m)=>[x=>x.l.includes(s.toLowerCase()),m];
+const H=(re,m)=>[x=>x.t.some(a=>re.test(a)),m];
+const VAL=(s,re,m)=>[x=>{const i=x.l.indexOf(s.toLowerCase());return i>-1&&re.test(x.t[i+1]||'')},m];
+const CD=['cd','chdir'];
+const ORD=(a,b,m)=>[x=>{const i=x.t.findIndex(t=>a.test(t)),j=x.t.findIndex(t=>b.test(t));return i>-1&&j>-1&&i<j},m];
+const lastT=x=>x.t[x.t.length-1]||'';
+const hasA=(x,re)=>x.l.some(a=>{const m=/^\/a(?::?(.*))?$/.exec(a);return !!m&&re(m[1])});
+const flagsOf=x=>x.t.filter(a=>/^-[A-Za-z]+$/.test(a)).map(a=>a.slice(1)).join('');
+const P=[
+{lv:'Beginner',g:'dir',q:'List all files in C:\\Logs, including hidden ones.',hint:'dir has a switch for attributes. On its own it shows everything.',ans:'dir C:\\Logs /a',ck:[X('dir'),[x=>hasA(x,s=>s===undefined||s===''||/(^|[^-])h/.test(s)),'Add /a to include hidden items.'],H(/^c:\\logs\\?$/i,'Point at C:\\Logs.')]},
+{lv:'Beginner',g:'dir',q:'List only the folders in the current folder.',hint:'The attribute d means directory.',ans:'dir /a:d',ck:[X('dir'),[x=>hasA(x,s=>!!s&&/(^|[^-])d/.test(s)),'Use /a:d to show folders only.']]},
+{lv:'Intermediate',g:'dir',q:'List the names of every file under the current folder, including subfolders, as bare names only.',hint:'Two switches: one for bare format and one for subfolders.',ans:'dir /b /s',ck:[X('dir'),SWt('/b','Add /b for bare format.'),SWt('/s','Add /s to include subfolders.')]},
+{lv:'Intermediate',g:'dir',q:'List C:\\Logs with the largest files first.',hint:'Sort order is /o: followed by a letter, and a minus sign reverses it.',ans:'dir C:\\Logs /o:-s',ck:[X('dir'),[x=>x.l.some(a=>/^\/o:?-s$/.test(a)),'Sort by size with /o:-s. The minus puts the largest first.'],H(/^c:\\logs\\?$/i,'Point at C:\\Logs.')]},
+{lv:'Beginner',g:'new',q:'Create a new folder named Reports.',hint:'The command is mkdir, or md for short.',ans:'mkdir Reports',ck:[X('mkdir','md'),H(/^reports$/i,'Name it Reports.')]},
+{lv:'Intermediate',g:'new',q:'Create a new empty file named notes.txt.',hint:'Print the empty device nul and send it into the file.',ans:'type nul > notes.txt',ck:[[x=>/^(type\s+nul\s*>\s*notes\.txt|copy\s+nul\s+notes\.txt|break\s*>\s*notes\.txt)$/i.test(x.c),'Print nul into the file: type nul > notes.txt']]},
+{lv:'Beginner',g:'cp',q:'Copy report.txt into the Backup folder.',hint:'copy takes a source, then a destination.',ans:'copy report.txt Backup',ck:[X('copy'),H(/^report\.txt$/i,'Name the source, report.txt.'),H(/^backup\\?$/i,'Name the destination, Backup.'),ORD(/^report\.txt$/i,/^backup\\?$/i,'Give the source first, then the destination.')]},
+{lv:'Intermediate',g:'xcopy',q:'Copy the folder Photos, with all its subfolders, to D:\\Backup\\Photos, without any questions asked.',hint:'Three switches: subfolders (including empty), treat destination as a folder, and overwrite quietly.',ans:'xcopy Photos D:\\Backup\\Photos /e /i /y',ck:[X('xcopy'),SWt('/e','Add /e for subfolders, even empty ones.'),SWt('/i','Add /i so the destination is treated as a folder.'),SWt('/y','Add /y to overwrite without asking.'),H(/^photos\\?$/i,'Name the source, Photos.'),H(/^d:\\backup\\photos\\?$/i,'Name the destination, D:\\Backup\\Photos.'),ORD(/^photos\\?$/i,/^d:\\backup\\photos\\?$/i,'Give the source first, then the destination.')]},
+{lv:'Advanced',g:'robo',q:'Preview a mirror of C:\\Data onto D:\\Backup with robocopy, copying nothing.',hint:'One switch mirrors, another only lists.',ans:'robocopy C:\\Data D:\\Backup /mir /l',ck:[X('robocopy'),SWt('/mir','Add /mir to mirror.'),SWt('/l','Add /l so nothing is copied.'),H(/^c:\\data\\?$/i,'Source: C:\\Data.'),H(/^d:\\backup\\?$/i,'Destination: D:\\Backup.'),ORD(/^c:\\data\\?$/i,/^d:\\backup\\?$/i,'Give the source folder first, then the destination folder.')]},
+{lv:'Beginner',g:'mv',q:'Move report.txt into the Archive folder.',hint:'move takes a source, then a destination.',ans:'move report.txt Archive',ck:[X('move'),H(/^report\.txt$/i,'Name the source, report.txt.'),H(/^archive\\?$/i,'Name the destination, Archive.'),ORD(/^report\.txt$/i,/^archive\\?$/i,'Give the source first, then the destination.')]},
+{lv:'Beginner',g:'ren',q:'Rename old.txt to new.txt.',hint:'ren takes the old name, then the new name.',ans:'ren old.txt new.txt',ck:[X('ren','rename'),[x=>x.l[1]==='old.txt'&&x.l[2]==='new.txt','Give the old name first and the new name second.']]},
+{lv:'Intermediate',g:'rm',q:'Delete every .tmp file in the Temp folder without being asked to confirm.',hint:'One switch makes del quiet.',ans:'del /q Temp\\*.tmp',ck:[X('del','erase'),SWt('/q','Add /q for quiet mode.'),H(/^temp\\\*\.tmp$/i,'Target Temp\\*.tmp.')]},
+{lv:'Intermediate',g:'rd',q:'Remove the folder Old and everything inside it without being asked.',hint:'One switch removes the contents, another stops the question.',ans:'rmdir /s /q Old',ck:[X('rmdir','rd'),SWt('/s','Add /s to remove everything inside.'),SWt('/q','Add /q to skip the question.'),H(/^old\\?$/i,'Name the folder, Old.')]},
+{lv:'Advanced',g:'attr',q:'Hide the file secret.txt.',hint:'attrib uses + to set an attribute. The attribute for hidden is h.',ans:'attrib +h secret.txt',ck:[X('attrib'),SWt('+h','Use +h to set the hidden attribute.'),H(/^secret\.txt$/i,'Name the file, secret.txt.')]},
+{lv:'Beginner',g:'type',q:'Show the contents of notes.txt.',hint:'type prints a file.',ans:'type notes.txt',ck:[X('type'),H(/^notes\.txt$/i,'Name the file, notes.txt.')]},
+{lv:'Intermediate',g:'type',q:'Show server.log one screen at a time.',hint:'There is a command named more.',ans:'more server.log',ck:[[x=>/^more\s+server\.log$/i.test(x.c)||/^type\s+server\.log\s+\|\s+more$/i.test(x.c),'Use more server.log, or pipe type into more.']]},
+{lv:'Intermediate',g:'echo',q:'Write the text hello into greeting.txt, replacing the file.',hint:'echo prints text, and > sends it into a file.',ans:'echo hello > greeting.txt',ck:[X('echo'),[x=>/^echo\s+hello\s*>\s*greeting\.txt$/i.test(x.c),'Use echo hello > greeting.txt (a single > replaces the file).']]},
+{lv:'Intermediate',g:'echo',q:'Add the line done to the end of log.txt.',hint:'Two arrows add to a file instead of replacing it.',ans:'echo done >> log.txt',ck:[X('echo'),[x=>/^echo\s+done\s*>>\s*log\.txt$/i.test(x.c),'Use echo done >> log.txt (>> appends).']]},
+{lv:'Intermediate',g:'redir',q:'Save the listing of the current folder into list.txt.',hint:'Send the output of dir into a file.',ans:'dir > list.txt',ck:[X('dir'),[x=>/^dir\s*>\s*list\.txt$/i.test(x.c),'Use dir > list.txt.']]},
+{lv:'Intermediate',g:'fs',q:'Find lines containing error in app.log, ignoring case.',hint:'findstr has a switch for ignoring case.',ans:'findstr /i error app.log',ck:[X('findstr'),SWt('/i','Add /i to ignore case.'),H(/^error$/i,'Search for error.'),H(/^app\.log$/i,'Search in app.log.')]},
+{lv:'Advanced',g:'fs',q:'Search every .log file in this folder and its subfolders for the exact phrase disk full, with line numbers.',hint:'/c: takes a phrase in quotes, /s adds subfolders, /n adds line numbers.',ans:'findstr /s /n /c:"disk full" *.log',ck:[X('findstr'),SWt('/s','Add /s for subfolders.'),SWt('/n','Add /n for line numbers.'),[x=>x.l.includes('/c:disk full'),'Use /c:"disk full" for the exact phrase.'],H(/^\*\.log$/i,'Search the files *.log.')]},
+{lv:'Advanced',g:'where',q:'Find every .pdf file under C:\\Users.',hint:'where has a recursive switch, or dir can list subfolders in bare format.',ans:'where /r C:\\Users *.pdf',ck:[[x=>{if(x.l[0]==='where'){const i=x.l.indexOf('/r');return i>-1&&/^c:\\users\\?$/i.test(x.t[i+1]||'')&&x.t.some(a=>a.toLowerCase()==='*.pdf')}if(x.l[0]==='dir')return x.l.includes('/s')&&x.t.some(a=>/^c:\\users\\\*\.pdf$/i.test(a));return false},'Use where /r C:\\Users *.pdf (or dir C:\\Users\\*.pdf /s /b).']]},
+{lv:'Beginner',g:'tl',q:'List the running processes.',hint:'The command is tasklist.',ans:'tasklist',ck:[X('tasklist')]},
+{lv:'Intermediate',g:'tl',q:'List only the processes whose image name is notepad.exe.',hint:'tasklist can filter with /fi.',ans:'tasklist /fi "imagename eq notepad.exe"',ck:[X('tasklist'),SWt('/fi','Add a filter with /fi.'),[x=>x.l.some(a=>/^imagename\s+eq\s+notepad\.exe$/.test(a)),'The filter is "imagename eq notepad.exe".']]},
+{lv:'Intermediate',g:'tk',q:'Forcibly end every program named notepad.exe.',hint:'taskkill takes /im for the image name.',ans:'taskkill /im notepad.exe /f',ck:[X('taskkill'),VAL('/im',/^notepad\.exe$/i,'Use /im notepad.exe.'),SWt('/f','Add /f to force it.')]},
+{lv:'Intermediate',g:'tk',q:'End the process with ID 4321.',hint:'Use the switch for a process ID.',ans:'taskkill /pid 4321',ck:[X('taskkill'),VAL('/pid',/^4321$/,'Use /pid 4321.')]},
+{lv:'Advanced',g:'sys',q:'Show the total and available physical memory.',hint:'Pipe systeminfo into findstr and look for the phrase Physical Memory.',ans:'systeminfo | findstr /c:"Physical Memory"',ck:[X('systeminfo'),[x=>/\|\s*findstr\b/i.test(x.c),'Pipe into findstr.'],[x=>/physical memory/i.test(x.c),'Search for the phrase Physical Memory.']]},
+{lv:'Beginner',g:'ping',q:'Ping example.com 5 times.',hint:'On Windows the count switch is -n.',ans:'ping -n 5 example.com',ck:[X('ping'),[x=>{const i=x.l.findIndex(a=>a==='-n'||a==='/n');return i>-1&&x.t[i+1]==='5'},'Use -n 5. Windows ping counts with -n, not -c.'],H(/^example\.com$/i,'Ping example.com.')]},
+{lv:'Intermediate',g:'ip',q:'Show full details of every network adapter.',hint:'ipconfig has a switch for everything.',ans:'ipconfig /all',ck:[X('ipconfig'),SWt('/all','Add /all.')]},
+{lv:'Advanced',g:'ip',q:'Clear the DNS cache.',hint:'ipconfig has a switch that flushes it.',ans:'ipconfig /flushdns',ck:[X('ipconfig'),SWt('/flushdns','Use /flushdns.')]},
+{lv:'Intermediate',g:'arp',q:'Show the ARP table, the IP and MAC addresses of neighbors on your network.',hint:'arp has a switch that displays all entries.',ans:'arp -a',ck:[X('arp'),SWt('-a','Add -a to display the table.')]},
+{lv:'Advanced',g:'arp',q:'Show only the ARP entry for 192.168.1.1.',hint:'Display with -a and add the address.',ans:'arp -a 192.168.1.1',ck:[X('arp'),SWt('-a','Add -a to display entries.'),H(/^192\.168\.1\.1$/,'Name the address, 192.168.1.1.')]},
+{lv:'Intermediate',g:'tr',q:'Trace the route to example.com without looking up names.',hint:'The command is tracert, and -d turns lookups off.',ans:'tracert -d example.com',ck:[X('tracert'),SWt('-d','Add -d to skip name lookups.'),H(/^example\.com$/i,'Trace example.com.')]},
+{lv:'Advanced',g:'nst',q:'Show connections with numeric addresses and process IDs, keeping only lines that contain :443.',hint:'netstat with a, n and o, then pipe into findstr.',ans:'netstat -ano | findstr :443',ck:[X('netstat'),[x=>{const f=flagsOf(x);return['a','n','o'].every(c=>f.includes(c))},'Use the flags a, n and o, for example -ano.'],[x=>/\|\s*findstr\b[^|]*:443/i.test(x.c),'Pipe into findstr :443.']]},
+{lv:'Intermediate',g:'curl',q:'Download https://example.com/file.zip and save it as file.zip.',hint:'curl.exe is built into Windows. -o names the output file.',ans:'curl -o file.zip https://example.com/file.zip',ck:[X('curl'),[x=>{const i=x.t.indexOf('-o');return i>-1&&/^file\.zip$/i.test(x.t[i+1]||'')},'Save it with -o file.zip.'],H(/^https:\/\/example\.com\/file\.zip$/i,'Use the URL https://example.com/file.zip.')]},
+{lv:'Advanced',g:'tar',q:'Create backup.zip from the folder project using tar.',hint:'-a picks the format from the file name, -c creates, -f names the file.',ans:'tar -a -cf backup.zip project',ck:[X('tar'),[x=>{const f=flagsOf(x);return['a','c','f'].every(c=>f.includes(c))},'Use the flags a, c and f.'],H(/^backup\.zip$/i,'Name the archive backup.zip.'),H(/^project\\?$/i,'Add the folder, project.')]},
+{lv:'Advanced',g:'tar',q:'Extract backup.zip into the existing folder Restore using tar.',hint:'-x extracts, -f names the file, and capital -C picks the folder.',ans:'tar -xf backup.zip -C Restore',ck:[X('tar'),[x=>{const f=flagsOf(x);return f.includes('x')&&f.includes('f')},'Use the flags x and f.'],[x=>{const i=x.t.indexOf('-C');return i>-1&&/^restore\\?$/i.test(x.t[i+1]||'')},'Use a capital -C Restore for the folder.'],H(/^backup\.zip$/i,'Name the archive backup.zip.')]},
+{lv:'Intermediate',g:'env',q:'Print the value of the PATH variable.',hint:'Wrap the name in percent signs.',ans:'echo %PATH%',ck:[X('echo'),H(/^%path%$/i,'Use %PATH%.')]},
+{lv:'Intermediate',g:'env',q:'Set a variable named GREETING to hello, for this window only.',hint:'set NAME=value, with no spaces around the equals sign.',ans:'set GREETING=hello',ck:[[x=>/^set\s+greeting=hello$/i.test(x.c),'Use set GREETING=hello with no spaces around =.']]},
+{lv:'Advanced',g:'env',q:'Save a variable GREETING with the value hello so new windows see it.',hint:'The command for permanent variables ends in x.',ans:'setx GREETING hello',ck:[X('setx'),H(/^greeting$/i,'Name the variable, GREETING.'),H(/^hello$/i,'The value is hello.')]},
+{lv:'Beginner',g:'help',q:'Show the built-in help for the xcopy command.',hint:'There are two ways: help xcopy, or xcopy with a question-mark switch.',ans:'xcopy /?',ck:[[x=>/^help\s+xcopy$/i.test(x.c)||/^xcopy\s+\/\?$/i.test(x.c),'Use help xcopy or xcopy /?.']]},
+{lv:'Beginner',g:'tree',q:'Draw the folder tree of the current folder, including files.',hint:'tree has a switch for files.',ans:'tree /f',ck:[X('tree'),SWt('/f','Add /f to include files.')]},
+{lv:'Beginner',g:'cd',q:'Show which folder you are in right now.',hint:'cd with nothing after it prints the current folder.',ans:'cd',ck:[[x=>(x.l.length===1&&CD.includes(x.l[0]))||/^echo\s+%cd%$/i.test(x.c),'Type cd on its own (or echo %cd%).']]},
+{lv:'Beginner',g:'cd',q:'You are on the C: drive. Go to C:\\Windows\\Logs using an absolute path.',hint:'An absolute path starts with a drive letter.',ans:'cd C:\\Windows\\Logs',ck:[X(...CD),H(/^c:\\windows\\logs\\?$/i,'Use the full path C:\\Windows\\Logs.')]},
+{lv:'Beginner',g:'cd',q:'You are in C:\\Users\\alice. Go into the Projects folder using a relative path.',hint:'A relative path has no drive letter.',ans:'cd Projects',ck:[X(...CD),[x=>['projects','projects\\','.\\projects','.\\projects\\'].includes(lastT(x).toLowerCase()),'Use a relative path: just the folder name, with no drive letter.']]},
+{lv:'Beginner',g:'cd',q:'Go up one level, to the parent folder.',hint:'Two dots mean the parent folder.',ans:'cd ..',ck:[X(...CD),[x=>['..','..\\'].includes(lastT(x)),'Use .. for the parent folder.']]},
+{lv:'Intermediate',g:'cd',q:'You are in C:\\Users\\alice\\Projects\\App. Go to C:\\Users\\alice\\notes using a relative path.',hint:'Climb two levels, then go into notes.',ans:'cd ..\\..\\notes',ck:[X(...CD),[x=>/^\.\.\\\.\.\\notes\\?$/i.test(lastT(x)),'Climb two levels with ..\\.. and then go into notes: ..\\..\\notes.']]},
+{lv:'Intermediate',g:'cd',q:'Go to your home folder.',hint:'CMD has an environment variable for it.',ans:'cd %USERPROFILE%',ck:[X(...CD),[x=>/^%userprofile%\\?$/i.test(lastT(x)),'Use the variable %USERPROFILE%. (~ is not a CMD shortcut.)']]},
+{lv:'Intermediate',g:'cd',q:'Go to the root of the current drive.',hint:'A single backslash is the root.',ans:'cd \\',ck:[X(...CD),[x=>lastT(x)==='\\','Use a single backslash: cd \\']]},
+{lv:'Intermediate',g:'cd',q:'Switch to the D: drive.',hint:'You do not need cd for this. Type the drive letter and a colon.',ans:'D:',ck:[[x=>(x.l.length===1&&x.l[0]==='d:')||(CD.includes(x.l[0])&&x.l.includes('/d')&&/^d:\\?$/i.test(lastT(x))),'Type the drive letter and a colon: D:']]},
+{lv:'Advanced',g:'cd',q:'You are on C:. Go to D:\\Data, switching drive as well.',hint:'cd needs a switch to change drives.',ans:'cd /d D:\\Data',ck:[X(...CD),SWt('/d','Add /d so cd can switch drives.'),H(/^d:\\data\\?$/i,'Use the full path D:\\Data.')]}
+];
+const PS=(()=>{try{return new Set(JSON.parse(localStorage.getItem('cmd-solved')||'[]'))}catch(e){return new Set()}})();
+const psave=()=>{try{localStorage.setItem('cmd-solved',JSON.stringify([...PS]))}catch(e){}};
+const tok=s=>(s.match(/(?:"[^"]*"|[^\s"])+/g)||[]).map(a=>a.replace(/"/g,''));
+function analyse(s){s=s.replace(/"[^"]*"|(&&|&|\|\||\||>>|>|<)/g,(m,op)=>op?' '+op+' ':m);let t=tok(s.trim());
+if(t.length&&/^(cd|chdir)(\.\.|\\)/i.test(t[0])){const m=/^(cd|chdir)(.*)$/i.exec(t[0]);t.splice(0,1,m[1],m[2])}
+t=t.flatMap(a=>/^(\/[A-Za-z?][^\/\s]*){2,}$/.test(a)?a.match(/\/[^\/\s]+/g):[a]);
+return{t,l:t.map(a=>a.toLowerCase()),c:t.join(' ')}}
+let pi=0;
+function pgo(i){pi=i;renderP()}
+function renderP(){const b=$('pbox'),c=P[pi];b.textContent='';
+b.append(mk('div',{className:'d',textContent:'Solved '+PS.size+' of '+P.length+'. Type the command that does the job, then check it.',style:'color:var(--mute)'}));
+b.append(mk('div',{className:'pbar'},[mk('i',{style:'width:'+(PS.size/P.length*100)+'%'})]));
+const nav=mk('div',{className:'pnav'});P.forEach((p,i)=>{const n=mk('button',{type:'button',textContent:i+1,className:PS.has(i)?'done':'',title:p.lv});n.setAttribute('aria-current',i===pi);n.setAttribute('aria-label','Challenge '+(i+1)+(PS.has(i)?', solved':''));n.onclick=()=>pgo(i);nav.append(n)});b.append(nav);
+const inp=mk('input',{type:'text',placeholder:'type your command',spellcheck:false,autocapitalize:'off',autocomplete:'off'});inp.setAttribute('aria-label','Your command');
+const fb=mk('div',{className:'fb',hidden:true});fb.setAttribute('aria-live','polite');
+const show=(cls,nodes)=>{fb.hidden=false;fb.className='fb '+cls;fb.textContent='';nodes.forEach(n=>fb.append(n))};
+const check=()=>{const v=inp.value.trim();if(!v){show('no',['Type a command first.']);return}const x=analyse(v);const bad=c.ck.find(k=>!k[0](x));
+if(bad){show('no',['Not yet. '+bad[1]])}else{PS.add(pi);psave();show('ok',['Correct. A typical answer: ',mk('code',{textContent:c.ans})]);upd()}};
+const upd=()=>{const items=b.querySelectorAll('.pnav button');items.forEach((n,i)=>n.className=PS.has(i)?'done':'');b.firstChild.textContent='Solved '+PS.size+' of '+P.length+'. Type the command that does the job, then check it.';b.querySelector('.pbar i').style.width=(PS.size/P.length*100)+'%'};
+inp.onkeydown=e=>{if(e.key==='Enter')check()};
+const btn=(t,fn,cls)=>mk('button',{type:'button',textContent:t,className:cls||'',onclick:fn});
+const acts=mk('div',{className:'acts'},[btn('Check',check,'main'),btn('Hint',()=>show('no',['Hint: '+c.hint])),btn('Show answer',()=>show('no',['Answer: ',mk('code',{textContent:c.ans}),' (not counted as solved)'])),btn('Open in generator',()=>{cur=G.find(g=>g.id===c.g)||cur;showMode('build')})]);
+if(pi<P.length-1)acts.append(btn('Next challenge',()=>pgo(pi+1)));
+b.append(mk('div',{className:'card'},[mk('span',{className:'pill',textContent:c.lv}),mk('h2',{className:'pq',textContent:c.q}),mk('div',{className:'term'},[mk('span',{textContent:'C:\\>'}),inp]),acts,fb]));
+if(PS.size===P.length)b.append(mk('div',{className:'fb ok',textContent:'All challenges solved. Try the generator on something new.'}))}
+function showMode(m){$('build').hidden=m!=='build';$('practice').hidden=m!=='practice';$('quiz').hidden=m!=='quiz';$('tab-quiz').setAttribute('aria-selected',m==='quiz');$('tab-build').setAttribute('aria-selected',m==='build');$('tab-practice').setAttribute('aria-selected',m==='practice');if(m==='practice')renderP();else if(m==='quiz')renderQ();else{list();form();render()}}
+$('tab-build').onclick=()=>showMode('build');$('tab-practice').onclick=()=>showMode('practice');
+
+/* ---------- Build (scored test) ---------- */
+$('tab-quiz').onclick=()=>showMode('quiz');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const VS={where:['/r'],tasklist:['/fi','/fo'],taskkill:['/im','/pid','/fi'],ping:['-n','-l','-w'],tracert:['-h','-w'],tar:['-f','-C'],curl:['-o'],forfiles:['/p','/m','/d','/c']};
+const nf=a=>{if(a.some(t=>['|','>','>>','&','&&','<'].includes(t)))return a.join(' ').toLowerCase();const c=a[0].toLowerCase(),vs=VS[c]||[],sw=[],pos=[];
+for(let i=1;i<a.length;i++){const t=a[i];if(vs.includes(t)&&i+1<a.length){sw.push(t.toLowerCase()+' '+a[i+1].toLowerCase());i++}else if(/^[\/-]/.test(t))sw.push(t.toLowerCase());else pos.push(t.toLowerCase())}
+return c+'#'+sw.sort().join('|')+'#'+pos.join('|')};
+const qb=(t,fn,cls)=>mk('button',{type:'button',textContent:t,className:cls||'',onclick:fn});
+const QA=[
+{q:'List all files in C:\\Logs, including hidden ones.',exp:['dir','C:\\Logs','/a'],x:['/s','/b']},
+{q:'List C:\\Logs with the largest files first.',exp:['dir','C:\\Logs','/o:-s'],x:['/o:s','/b']},
+{q:'Create a folder named Reports.',exp:['mkdir','Reports'],x:['type','nul']},
+{q:'Create an empty file named notes.txt.',exp:['type','nul','>','notes.txt'],x:['>>','echo']},
+{q:'Copy report.txt into Backup, overwriting without asking.',exp:['copy','report.txt','Backup','/y'],x:['/v','/s']},
+{q:'Copy the folder Photos, with all subfolders, to D:\\Backup\\Photos, with no questions.',exp:['xcopy','Photos','D:\\Backup\\Photos','/e','/i','/y'],x:['/h','/q']},
+{q:'Preview a mirror of C:\\Data onto D:\\Backup, copying nothing.',exp:['robocopy','C:\\Data','D:\\Backup','/mir','/l'],x:['/e','/r:3']},
+{q:'Remove the folder Old and everything in it without asking.',exp:['rmdir','/s','/q','Old'],x:['del','/f']},
+{q:'Delete all .tmp files in Temp without being asked.',exp:['del','/q','Temp\\*.tmp'],x:['/s','/p']},
+{q:'Add the line done to the end of log.txt.',exp:['echo','done','>>','log.txt'],x:['>','type']},
+{q:'Find lines containing error in app.log, ignoring case.',exp:['findstr','/i','error','app.log'],x:['/s','/v']},
+{q:'Find every .pdf file under C:\\Users.',exp:['where','/r','C:\\Users','*.pdf'],x:['/q','/f']},
+{q:'List only the processes named notepad.exe.',exp:['tasklist','/fi','"imagename eq notepad.exe"'],x:['/v','/svc']},
+{q:'Forcibly end every program named notepad.exe.',exp:['taskkill','/im','notepad.exe','/f'],x:['/pid','/t']},
+{q:'Ping example.com 5 times.',exp:['ping','-n','5','example.com'],x:['-t','-l']},
+{q:'Show full details of every network adapter.',exp:['ipconfig','/all'],x:['/release','/flushdns']},
+{q:'Show connections with numbers and process IDs, only lines containing :443.',exp:['netstat','-a','-n','-o','|','findstr',':443'],x:['-b','-p']},
+{q:'Show the total and available physical memory.',exp:['systeminfo','|','findstr','/c:"Physical Memory"'],x:['/i','/s']},
+{q:'Create backup.zip from the folder project.',exp:['tar','-a','-c','-f','backup.zip','project'],x:['-x','-C']},
+{q:'Download file.zip from https://example.com/file.zip.',exp:['curl','-o','file.zip','https://example.com/file.zip'],x:['-I','-L']},
+{q:'Show the ARP table.',exp:['arp','-a'],x:['-d','-s']},
+{q:'Show the ARP entry for 192.168.1.1.',exp:['arp','-a','192.168.1.1'],x:['-d','*']},
+{q:'Draw the folder tree of this folder, including files.',exp:['tree','/f'],x:['/a','/s']},
+{q:'Go to D:\\Data, switching drive as well.',exp:['cd','/d','D:\\Data'],x:['..','\\']},
+{q:'Go to C:\\Windows\\Logs using an absolute path.',exp:['cd','C:\\Windows\\Logs'],x:['..','%USERPROFILE%']},
+{q:'Go up two levels.',exp:['cd','..\\..'],x:['..','\\']},
+{q:'Go to your home folder.',exp:['cd','%USERPROFILE%'],x:['..','~']},
+{q:'Go to the root of the current drive.',exp:['cd','\\'],x:['..','%USERPROFILE%']}
+];
+const QM=[
+{c:'dir /a:d',r:'Lists only folders',w:['Lists only hidden files','Deletes the directories','Lists files sorted by date']},
+{c:'dir /s /b *.txt',r:'Lists the full paths of all .txt files in this folder and its subfolders',w:['Shows details of each .txt file in this folder only','Counts the .txt files','Opens every .txt file']},
+{c:'dir /o:-d',r:'Lists items with the newest first',w:['Lists items with the oldest first','Lists only folders','Lists items sorted by size']},
+{c:'copy /y a.txt b.txt',r:'Copies a.txt to b.txt, overwriting b.txt without asking',w:['Moves a.txt to b.txt','Appends a.txt to the end of b.txt','Asks before overwriting b.txt']},
+{c:'xcopy src dest /e /i /y',r:'Copies the src folder and all its subfolders, even empty ones, into dest without asking',w:['Copies only the files in src, not subfolders','Moves src into dest','Compares src with dest and shows the differences']},
+{c:'robocopy C:\\Data D:\\Backup /mir /l',r:'Shows what a mirror would copy and delete, without changing anything',w:['Mirrors C:\\Data onto D:\\Backup right now','Copies only the newest files','Deletes C:\\Data after copying it']},
+{c:'rmdir /s /q Old',r:'Deletes the Old folder and everything inside it without asking',w:['Removes Old only if it is empty','Moves Old to the Recycle Bin','Asks before deleting each file']},
+{c:'del /q *.tmp',r:'Deletes the .tmp files in this folder without asking',w:['Deletes .tmp files in all subfolders too','Moves .tmp files to the Recycle Bin','Lists the .tmp files without deleting them']},
+{c:'type notes.txt | more',r:'Shows the file one screen at a time',w:['Shows only the first screen of the file','Sorts the lines of the file','Copies the file into more']},
+{c:'echo hello >> log.txt',r:'Adds hello to the end of log.txt',w:['Replaces log.txt with hello','Prints hello on the screen only','Deletes hello from log.txt']},
+{c:'dir > list.txt',r:'Saves the folder listing into list.txt, replacing the file',w:['Adds the listing to the end of list.txt','Shows list.txt on screen','Copies list.txt into the current folder']},
+{c:'findstr /i /n error app.log',r:'Shows lines containing error, ignoring case, with line numbers',w:['Shows lines that do not contain error','Counts how many times error appears','Replaces error in app.log']},
+{c:'findstr /s /c:"disk full" *.log',r:'Searches .log files in this folder and subfolders for the exact phrase disk full',w:['Finds lines containing disk or full','Deletes lines containing disk full','Lists the names of all .log files']},
+{c:'tasklist /fi "imagename eq chrome.exe"',r:'Lists only the processes called chrome.exe',w:['Stops every chrome.exe process','Lists every process except chrome.exe','Shows the services inside chrome.exe']},
+{c:'taskkill /pid 4321 /f',r:'Forcibly ends the process with ID 4321',w:['Lists the process with ID 4321','Ends every process named 4321','Asks 4321 times before ending it']},
+{c:'ipconfig /flushdns',r:'Clears the remembered DNS names',w:['Releases your IP address','Shows the DNS servers','Changes your DNS server']},
+{c:'ping -n 4 example.com',r:'Sends 4 test packets and then stops',w:['Pings example.com until you press Ctrl+C','Pings 4 computers at once','Waits 4 seconds between tries']},
+{c:'ping -t example.com',r:'Keeps pinging until you press Ctrl+C',w:['Pings once and shows the time','Pings with a timeout of 1 second','Pings four times and then stops']},
+{c:'netstat -ano | findstr :80',r:'Lists connections and listening ports with their process IDs, keeping only lines that contain :80',w:['Opens port 80','Lists only the programs using port 80, by name','Blocks port 80']},
+{c:'arp -a',r:'Lists the IP addresses on your local network and their MAC addresses',w:['Lists every open port on this computer','Pings every address on the network','Shows your public IP address']},
+{c:'tracert -d example.com',r:'Shows each router on the way to example.com, without looking up names',w:['Shows only the final hop','Pings example.com once','Looks up the name of every router slowly']},
+{c:'tar -a -cf backup.zip project',r:'Creates backup.zip from the project folder, choosing the format from the extension',w:['Extracts backup.zip into project','Lists what is inside backup.zip','Creates an uncompressed .tar file']},
+{c:'set GREETING=hello',r:'Sets GREETING to hello in this window only',w:['Saves GREETING permanently for new windows','Prints the value of GREETING','Deletes the variable GREETING']},
+{c:'setx GREETING hello',r:'Saves GREETING permanently, but only windows opened afterwards see it',w:['Sets GREETING in the current window only','Prints GREETING','Deletes GREETING from this window']},
+{c:'echo %PATH%',r:'Prints the value of the PATH variable',w:['Prints the text %PATH%','Changes the PATH variable','Lists the files on your PATH']},
+{c:'attrib +h secret.txt',r:'Hides secret.txt, so dir does not show it unless you use /a',w:['Deletes secret.txt','Makes secret.txt read-only','Encrypts secret.txt']},
+{c:'systeminfo | findstr /c:"Physical Memory"',r:'Shows the total and available physical memory',w:['Shows the free disk space','Frees up physical memory','Lists the programs using the most memory']},
+{c:'help copy',r:'Shows the built-in help for the copy command',w:['Copies a file named help','Lists every file named copy','Opens a web page about copy']},
+{c:'cd ..\\..',r:'Goes up two levels',w:['Goes into a folder named ..','Goes to the root of the drive','Goes back to the previous folder']},
+{c:'cd \\',r:'Goes to the root of the current drive',w:['Goes to a folder named backslash','Goes to your home folder','Goes up one level']},
+{c:'cd D:\\Data',r:'Changes the remembered folder on D:, but leaves you on your current drive',w:['Switches to the D: drive and goes to D:\\Data','Copies D:\\Data to the current folder','Goes to a Data folder inside the current folder']},
+{c:'cd /d D:\\Data',r:'Switches to the D: drive and goes to D:\\Data',w:['Deletes the D:\\Data folder','Goes to D:\\Data only if you are already on D:','Lists the files in D:\\Data']},
+{c:'D:',r:'Switches to the D: drive',w:['Goes to a folder named D','Lists the files on D:','Copies the current folder to D:']},
+{c:'cd Projects\\App',r:'Goes into Projects\\App, a relative path from the current folder',w:['Goes to C:\\Projects\\App from the root','Creates the folders Projects\\App','Goes to Projects\\App from any location']},
+{c:'cd',r:'Prints the folder you are in',w:['Goes to your home folder','Goes to the root of the drive','Goes up one level']}
+];
+const KN={a:'Assemble the command',t:'Type the command',m:'Explain the command'};
+const bestQ=()=>{try{return +localStorage.getItem('cmd-best')||0}catch(e){return 0}};
+let Z=null;
+function startQ(){Z={qs:shuf([...shuf(QA).slice(0,8).map(o=>({k:'a',max:10,...o})),...shuf(P).slice(0,6).map(p=>({k:'t',max:15,q:p.q,ans:p.ans,ck:p.ck})),...shuf(QM).slice(0,6).map(o=>({k:'m',max:10,q:'What does this command do?',...o}))]),i:0,pts:0,bonus:0,streak:0,res:[]};renderQ()}
+function renderQ(){const b=$('qbox');b.textContent='';
+if(!Z){const bs=bestQ();b.append(mk('div',{className:'card'},[mk('h2',{textContent:'Test what you know'}),mk('p',{className:'d',textContent:'Twenty questions drawn from the generator and the practice challenges: assemble commands from parts, type them from scratch, and explain what a command does.'}),mk('ul',{className:'miss'},[mk('li',{textContent:'Full points for a first-try answer; half points for a second try on assemble and type questions.'}),mk('li',{textContent:'Each correct first try in a row adds a streak bonus.'}),mk('li',{textContent:bs?'Your best score: '+bs+'%.':'No score yet. Set the first one.'})]),mk('div',{className:'acts'},[qb('Start test',startQ,'main')])]));return}
+if(Z.i>=Z.qs.length)return resultsQ(b);
+const q=Z.qs[Z.i];let tries=1,locked=false;
+b.append(mk('div',{className:'stats'},[mk('span',{innerHTML:'Question <b>'+(Z.i+1)+'</b> of '+Z.qs.length}),mk('span',{innerHTML:'Score <b>'+(Z.pts+Z.bonus)+'</b>'}),mk('span',{innerHTML:'Streak <b>'+Z.streak+'</b>'})]));
+b.append(mk('div',{className:'pbar'},[mk('i',{style:'width:'+(Z.i/Z.qs.length*100)+'%'})]));
+const fb=mk('div',{className:'fb',hidden:true});fb.setAttribute('aria-live','polite');
+const acts=mk('div',{className:'acts'});const body=mk('div');
+const card=mk('div',{className:'card'},[mk('span',{className:'pill',textContent:KN[q.k]+' ('+q.max+' points)'}),mk('h2',{className:'pq',textContent:q.q}),body,acts,fb]);
+const show=(cls,nodes)=>{fb.hidden=false;fb.className='fb '+cls;fb.textContent='';nodes.forEach(n=>fb.append(n))};
+const at=q.k==='a'?q.exp.join(' '):q.k==='t'?q.ans:q.r;
+const done=(ok,tr)=>{locked=true;let pts=0,bn=0;if(ok){pts=tr===1?q.max:Math.round(q.max/2);if(tr===1){Z.streak++;bn=Math.min(10,(Z.streak-1)*2)}else Z.streak=0}else Z.streak=0;
+Z.pts+=pts;Z.bonus+=bn;Z.res.push({k:q.k,max:q.max,pts,q:q.k==='m'?q.c:q.q,at,ok});
+card.querySelectorAll('button,input').forEach(e=>e.disabled=true);acts.textContent='';acts.append(qb(Z.i<Z.qs.length-1?'Next question':'See results',()=>{Z.i++;renderQ()},'main'));
+show(ok?'ok':'no',[(ok?'Correct. +'+pts+(bn?' plus '+bn+' streak bonus':'')+'. ':'Not this time. ')+'Answer: ',mk('code',{textContent:at})]);const s=b.querySelector('.stats');s.children[1].innerHTML='Score <b>'+(Z.pts+Z.bonus)+'</b>';s.children[2].innerHTML='Streak <b>'+Z.streak+'</b>'};
+const wrong=m=>{if(tries<2){tries++;show('no',[m+' One more try for half points.'])}else done(false,2)};
+if(q.k==='m'){body.append(mk('div',{className:'term'},[mk('span',{textContent:'C:\\>'}),mk('code',{textContent:q.c,style:'color:var(--term-ink);padding:8px 4px;word-break:break-all'})]));const o=mk('div',{className:'opts'});shuf([q.r,...q.w]).forEach(t=>{const e=mk('button',{type:'button',className:'opt',textContent:t});e.onclick=()=>{if(locked)return;const ok=t===q.r;e.classList.add(ok?'right':'wrong');if(!ok)[...o.children].forEach(c=>{if(c.textContent===q.r)c.classList.add('right')});done(ok,1)};o.append(e)});body.append(o)}
+else if(q.k==='a'){const chips=shuf([...q.exp,...q.x].map((t,id)=>({t,id})));let sel=[];const tray=mk('div',{className:'tray'}),pool=mk('div',{className:'chips'});
+const draw=()=>{tray.textContent='';pool.textContent='';sel.forEach(c=>tray.append(mk('button',{type:'button',className:'chip',textContent:c.t,onclick:()=>{if(locked)return;sel=sel.filter(s=>s!==c);draw()}})));if(!sel.length)tray.append(mk('span',{textContent:'Tap the parts below, in order, to build the command',style:'color:#93a3b0;font-size:.9rem'}));chips.filter(c=>!sel.includes(c)).forEach(c=>pool.append(mk('button',{type:'button',className:'chip',textContent:c.t,onclick:()=>{if(locked)return;sel.push(c);draw()}})))};draw();body.append(tray,pool);
+acts.append(qb('Check',()=>{if(locked)return;if(!sel.length){show('no',['Add some parts first.']);return}nf(sel.map(c=>c.t))===nf(q.exp)?done(true,tries):wrong('Not quite. Check the order of the parts and look for an extra one.')},'main'),qb('Clear',()=>{if(locked)return;sel=[];draw()}))}
+else{const inp=mk('input',{type:'text',placeholder:'type your command',spellcheck:false,autocapitalize:'off',autocomplete:'off'});inp.setAttribute('aria-label','Your command');body.append(mk('div',{className:'term'},[mk('span',{textContent:'C:\\>'}),inp]));
+const chk=()=>{if(locked)return;const v=inp.value.trim();if(!v){show('no',['Type a command first.']);return}const bad=q.ck.find(k=>!k[0](analyse(v)));bad?wrong('Not yet. '+bad[1]):done(true,tries)};inp.onkeydown=e=>{if(e.key==='Enter')chk()};acts.append(qb('Check',chk,'main'));setTimeout(()=>inp.focus(),0)}
+b.append(card)}
+function resultsQ(b){const base=Z.qs.reduce((s,q)=>s+q.max,0),tot=Z.pts+Z.bonus,pct=Math.min(100,Math.round(tot/base*100)),prev=bestQ();
+let nb=false;if(pct>prev){nb=true;try{localStorage.setItem('cmd-best',pct)}catch(e){}}
+const lab=pct>=90?'Expert':pct>=75?'Solid':pct>=55?'Getting there':'Keep practising';
+const br=mk('div',{className:'brk'});Object.keys(KN).forEach(k=>{const r=Z.res.filter(x=>x.k===k);br.append(mk('div',{},[KN[k],mk('b',{textContent:r.reduce((s,x)=>s+x.pts,0)+' of '+r.reduce((s,x)=>s+x.max,0)})]))});br.append(mk('div',{},['Streak bonus',mk('b',{textContent:'+'+Z.bonus})]));
+const miss=Z.res.filter(x=>!x.ok);const card=mk('div',{className:'card'},[mk('div',{className:'big',textContent:pct+'%'}),mk('h2',{textContent:lab+(nb?'. New best score!':'')}),mk('p',{className:'d',textContent:tot+' points out of '+base+' base points. Best so far: '+Math.max(pct,prev)+'%.'}),br]);
+if(miss.length){card.append(mk('h2',{textContent:'Review what you missed',style:'font-size:1.05rem'}));const ul=mk('ul',{className:'miss'});miss.forEach(m=>ul.append(mk('li',{},[m.q+' ',mk('br'),mk('code',{textContent:m.at})])));card.append(ul)}else card.append(mk('p',{textContent:'No misses. Every question was answered correctly.'}));
+card.append(mk('div',{className:'acts'},[qb('Play again',startQ,'main'),qb('Practice more',()=>showMode('practice')),qb('Back to generator',()=>showMode('build'))]));b.append(card)}
+
+/* ---------- Reset ---------- */
+const closeOv=()=>{$('ov').hidden=true;$('reset').focus()};
+$('reset').onclick=()=>{$('ov').hidden=false;$('rc').focus()};
+$('rc').onclick=closeOv;
+$('ov').onclick=e=>{if(e.target===$('ov'))closeOv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeOv()});
+$('rok').onclick=()=>{PS.clear();try{localStorage.removeItem('cmd-solved');localStorage.removeItem('cmd-best')}catch(e){}
+Z=null;pi=0;G.forEach(g=>g.fields.forEach(f=>vals[g.id][f.id]=f.def));cur=G[0];sudo=false;$('sudo').checked=false;$('q').value='';
+$('ov').hidden=true;showMode('build');window.scrollTo(0,0)};
+
+/* ---------- Remember where you were ---------- */
+let mode='build';
+const mkq=r=>r.k==='a'?{k:'a',max:10,...QA[r.n]}:r.k==='t'?{k:'t',max:15,q:P[r.n].q,ans:P[r.n].ans,ck:P[r.n].ck}:{k:'m',max:10,q:'What does this command do?',...QM[r.n]};
+startQ=function(){const refs=shuf([...shuf(QA.map((_,n)=>n)).slice(0,8).map(n=>({k:'a',n})),...shuf(P.map((_,n)=>n)).slice(0,6).map(n=>({k:'t',n})),...shuf(QM.map((_,n)=>n)).slice(0,6).map(n=>({k:'m',n}))]);Z={refs,qs:refs.map(mkq),i:0,pts:0,bonus:0,streak:0,res:[]};renderQ()};
+const saveS=()=>{try{localStorage.setItem('cmd-state',JSON.stringify({vals,cur:cur.id,sudo,mode,pi,Z:Z&&{refs:Z.refs,i:Z.i,pts:Z.pts,bonus:Z.bonus,streak:Z.streak,res:Z.res}}))}catch(e){}};
+const wrap=f=>(...a)=>{const r=f(...a);saveS();return r};
+render=wrap(render);renderP=wrap(renderP);renderQ=wrap(renderQ);
+const sm=showMode;showMode=m=>{mode=m;sm(m);saveS()};
+try{const s=JSON.parse(localStorage.getItem('cmd-state')||'null');if(s){
+G.forEach(g=>{const sv=s.vals&&s.vals[g.id];if(sv)g.fields.forEach(f=>{if(f.id in sv&&typeof sv[f.id]===typeof f.def)vals[g.id][f.id]=sv[f.id]})});
+cur=G.find(g=>g.id===s.cur)||G[0];sudo=!!s.sudo;$('sudo').checked=sudo;
+if(Number.isInteger(s.pi)&&s.pi>=0&&s.pi<P.length)pi=s.pi;
+if(s.Z&&Array.isArray(s.Z.refs)&&s.Z.refs.length===20){Z={refs:s.Z.refs,qs:s.Z.refs.map(mkq),i:s.Z.i,pts:s.Z.pts,bonus:s.Z.bonus,streak:s.Z.streak,res:s.Z.res||[]}}
+showMode(['build','practice','quiz'].includes(s.mode)?s.mode:'build')}}catch(e){Z=null}
+
+/* ---------- Dark mode ---------- */
+const mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
+const getT=()=>{try{const s=localStorage.getItem('cmd-theme');if(s==='dark'||s==='light')return s}catch(e){}return mq&&mq.matches?'dark':'light'};
+const setT=(t,keep)=>{document.documentElement.setAttribute('data-theme',t);$('theme').textContent=t==='dark'?'Light mode':'Dark mode';$('theme').setAttribute('aria-pressed',String(t==='dark'));if(keep){try{localStorage.setItem('cmd-theme',t)}catch(e){}}};
+setT(getT());
+$('theme').onclick=()=>setT(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
+if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{let s=null;try{s=localStorage.getItem('cmd-theme')}catch(e){}if(!s)setT(getT())});
+
+/* ---------- Home warning ---------- */
+const closeHome=()=>{$('ov2').hidden=true;$('home').focus()};
+$('home').onclick=e=>{e.preventDefault();$('ov2').hidden=false;$('hc').focus()};
+$('hc').onclick=closeHome;
+$('hgo').onclick=()=>setTimeout(()=>{$('ov2').hidden=true},0);
+$('ov2').onclick=e=>{if(e.target===$('ov2'))closeHome()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov2').hidden)closeHome()});
+
+/* ---------- Paths ---------- */
+const sg=p=>p.split(/[\\\/]+/).filter(Boolean);
+const eq=(a,b)=>a.toLowerCase()===b.toLowerCase();
+const parseW=p=>{p=p.trim();let m=/^([A-Za-z]):/.exec(p);if(m)return{root:m[1].toUpperCase()+':',segs:sg(p.slice(2))};if(/^[\\\/]{2}[^\\\/]/.test(p)){const s=sg(p);return{root:'\\\\'+s[0]+'\\'+(s[1]||'share'),segs:s.slice(2)}}return{root:'C:',segs:sg(p)}};
+const fmt=o=>o.root+'\\'+o.segs.join('\\');
+const relOf=(c,r)=>{if(!eq(c.root,r.root))return null;let i=0;while(i<c.segs.length&&i<r.segs.length&&eq(c.segs[i],r.segs[i]))i++;return[...Array(c.segs.length-i).fill('..'),...r.segs.slice(i)].join('\\')||'.'};
+function resolveP(cwdS,homeS,raw){let p=raw.trim(),dflag=false,cmd=false;
+if(/^(?:cd|chdir)(?![A-Za-z0-9_])/i.test(p)){cmd=true;p=p.replace(/^(?:cd|chdir)(?![A-Za-z0-9_])\s*/i,'');if(/^\/d(?=\s|$)/i.test(p)){dflag=true;p=p.replace(/^\/d\s*/i,'')}}
+p=p.trim().replace(/^"(.*)"$/,'$1');const cwd=parseW(cwdS),home=parseW(homeS);
+if(p==='')return{show:true,res:fmt(cwd)};
+{const vs=p.match(/%[^%]+%/g)||[];if(vs.some(x=>x.toLowerCase()!=='%userprofile%')||(vs.length&&!/^%userprofile%/i.test(p))||vs.length>1)return{special:'var'}}
+let kind,st,intro,notes=[],unc=false;
+if(/^%userprofile%/i.test(p)){kind='Absolute (starts from your home folder)';st={root:home.root,segs:[...home.segs]};p=p.slice(13);intro='%USERPROFILE% is your home folder: '+fmt(st)}
+else if(/^[A-Za-z]:[\\\/]/.test(p)){kind='Absolute (starts with a drive letter)';st={root:p[0].toUpperCase()+':',segs:[]};p=p.slice(2);intro='The drive root: '+fmt(st)}
+else if(/^[A-Za-z]:/.test(p)){const d=p[0].toUpperCase()+':',rest=p.slice(2);if(rest==='')return{special:'drive',drive:d};if(eq(d,cwd.root)){kind='Drive-relative (starts from the current folder on that drive)';st={root:cwd.root,segs:[...cwd.segs]};p=rest;intro='That drive\u2019s current folder is the one you are in: '+fmt(st)}else return{special:'driverel',drive:d}}
+else if(/^[\\\/]{2}[^\\\/]/.test(p)){const o=parseW(p);unc=true;kind='Absolute (a network path)';st={root:o.root,segs:[]};p=p.replace(/^[\\\/]{2}[^\\\/]+[\\\/]+[^\\\/]*/,'');intro='The share: '+o.root+'\\';notes.push('cd cannot enter a network path. Use pushd '+o.root+' instead: it gives the share a temporary drive letter and moves you there.')}
+else if(/^[\\\/]/.test(p)){kind='Rooted (starts at the root of the current drive)';st={root:cwd.root,segs:[]};intro='The root of the current drive: '+fmt(st)}
+else{kind='Relative (starts from where you are)';st={root:cwd.root,segs:[...cwd.segs]};intro='Your current folder: '+fmt(st)}
+const parts=sg(p);if(!/^%/.test(raw.trim())&&(parts[0]==='~'||parts[0]==='-')&&kind.startsWith('Rel'))notes.push((parts[0]==='~'?'~':'A dash')+' is not a shortcut in CMD. It is treated as a folder named '+parts[0]+', so cd would fail unless that folder exists. '+(parts[0]==='~'?'Use %USERPROFILE% for your home folder.':'CMD has no way back to the previous folder (PowerShell 7 and Linux do).'));
+const steps=[['start',intro]];
+parts.forEach(s=>{if(s==='.')steps.push(['.','Means here, so nothing changes.']);else if(s==='..'){if(st.segs.length){st.segs.pop();steps.push(['..','Go up one level to '+fmt(st)])}else steps.push(['..','Already at the top, so you stay at '+fmt(st)])}else{st.segs.push(s);steps.push([s,'Go into it: '+fmt(st)])}});
+const res=fmt(st);let stay=false;
+if(cmd&&!eq(st.root,cwd.root)&&!unc&&!dflag){stay=true;notes.push('Without /d, cd does not switch drives. You would stay in '+fmt(cwd)+', and '+st.root+' would remember '+res+'. Use cd /d '+res+' to move there.')}
+if(unc)stay=true;
+return{kind,res,steps,abs:!kind.startsWith('Rel'),rel:unc?null:relOf(cwd,st),notes,stay,cmd,dflag}}
+let pathUpd=null;
+function renderPaths(){if(pathUpd){pathUpd();return}const b=$('pathbox');
+const ex=(h,t,c)=>mk('div',{},[mk('b',{textContent:h}),mk('p',{className:'d',textContent:t,style:'margin:4px 0 8px;color:var(--mute)'}),mk('code',{textContent:c})]);
+const li=(c,t)=>mk('li',{},[mk('code',{textContent:c}),mk('span',{textContent:t})]);
+const tree=['C:\\','\u251c\u2500\u2500 Users','\u2502   \u2514\u2500\u2500 alice            (your home, %USERPROFILE%)','\u2502       \u251c\u2500\u2500 notes.txt','\u2502       \u2514\u2500\u2500 Projects','\u2502           \u2514\u2500\u2500 App','\u2514\u2500\u2500 Windows','    \u2514\u2500\u2500 Logs'].join('\n');
+b.append(mk('div',{className:'card'},[mk('h2',{textContent:'Absolute and relative paths'}),mk('p',{className:'d',textContent:'A path is the address of a file or folder. CMD can write the same address in two ways.'}),
+mk('div',{className:'two'},[ex('Absolute','Starts with a drive letter such as C:\\, or with a network share such as \\\\server\\share. It means the same thing from every folder.','C:\\Users\\alice\\Projects\\App'),ex('Relative','Has no drive letter. It starts from your current folder, which a bare cd prints.','Projects\\App   (from C:\\Users\\alice)')]),
+mk('pre',{className:'tree mono',textContent:tree}),
+mk('h2',{textContent:'Shortcuts',style:'font-size:1.05rem;margin:16px 0 8px'}),
+mk('ul',{className:'legend'},[li('C:\\','The root of the C drive. Other drives work the same way.'),li('\\','The root of the current drive.'),li('%USERPROFILE%','Your home folder, for example C:\\Users\\alice.'),li('.','The current folder.'),li('..','The parent folder, one level up.'),li('D:','Typed on its own, switches to the D drive.')]),
+mk('h2',{textContent:'Good to know',style:'font-size:1.05rem;margin:16px 0 4px'}),
+mk('ul',{className:'miss'},[mk('li',{textContent:'CMD uses backslashes. A forward slash usually starts a switch such as /s, so avoid it in paths.'}),mk('li',{textContent:'Upper and lower case do not matter in paths.'}),mk('li',{textContent:'Put paths that contain spaces in double quotes, for example cd "C:\\Program Files".'}),mk('li',{textContent:'Every drive remembers its own current folder. cd D:\\Data changes what D: remembers but leaves you on C:. Use cd /d D:\\Data, or type D: on its own.'}),mk('li',{textContent:'~ and - are not shortcuts in CMD. They belong to Linux and PowerShell.'}),mk('li',{textContent:'cd cannot enter \\\\server\\share. Use pushd, which gives the share a temporary drive letter.'}),mk('li',{textContent:'Use absolute paths in scripts, where the current folder is not guaranteed. Use relative paths for quick work inside a project.'})])]));
+const mi=v=>mk('input',{type:'text',value:v,spellcheck:false,autocapitalize:'off',autocomplete:'off'});
+const cw=mi('C:\\Users\\alice\\Projects'),hm=mi('C:\\Users\\alice'),pt=mi('..\\notes.txt');
+const out=mk('div'),chips=mk('div',{className:'chips'});
+['..\\notes.txt','.\\App','%USERPROFILE%\\Projects','C:\\Windows\\Logs','..\\..\\..\\Windows\\Logs','\\Windows','D:\\Data','cd /d D:\\Data','cd D:\\Data','~','..'].forEach(e=>chips.append(mk('button',{type:'button',className:'chip',textContent:e,onclick:()=>{pt.value=e;pathUpd()}})));
+pathUpd=()=>{const r=resolveP(cw.value,hm.value,pt.value);out.textContent='';
+if(r.show){out.append(mk('div',{className:'fb ok'},['A bare cd prints the folder you are in: ',mk('code',{textContent:r.res})]));return}
+if(r.special==='var'){out.append(mk('div',{className:'fb no',textContent:'This path uses an environment variable. Its value depends on the computer, so it cannot be worked out here. Try %USERPROFILE%, which uses the home folder you typed above.'}));return}
+if(r.special==='drive'){out.append(mk('div',{className:'fb no',textContent:r.drive+' on its own is a command that switches to that drive. You land in the folder that drive remembers, which depends on what you did before.'}));return}
+if(r.special==='driverel'){out.append(mk('div',{className:'fb no',textContent:'A path like '+r.drive+'name, with a drive letter but no backslash, starts from the current folder on '+r.drive+'. That folder is remembered per drive, so it cannot be worked out from here.'}));return}
+const other=r.abs?(r.rel===null?['A relative path cannot reach this place.']:['The same place written relative to where you are: ',mk('code',{textContent:r.rel})]):['The same place written as a full path: ',mk('code',{textContent:r.res})];
+out.append(mk('div',{className:'fb '+(r.stay?'no':'ok')},[mk('b',{textContent:r.kind}),mk('br'),'Leads to: ',mk('code',{textContent:r.res}),mk('br'),...other,...(r.notes||[]).flatMap(n=>[mk('br'),mk('br'),n])]));
+const ul=mk('ul',{className:'legend',style:'margin-top:14px'});r.steps.forEach(s=>ul.append(li(s[0],s[1])));out.append(ul)};
+[cw,hm,pt].forEach(e=>e.oninput=()=>pathUpd());
+b.append(mk('div',{className:'card'},[mk('h2',{textContent:'Try it: where does this path lead?'}),mk('p',{className:'d',textContent:'Set where you are, type a path or a cd command, and see how it is worked out step by step.'}),
+mk('div',{className:'pgrid'},[mk('label',{className:'f'},['You are in',cw]),mk('label',{className:'f'},['Your home folder',hm]),mk('label',{className:'f'},['Path or cd command',pt])]),chips,out]));pathUpd()}
+$('tab-paths').onclick=()=>showMode('paths');
+const sm3=showMode;showMode=m=>{sm3(m);$('paths').hidden=m!=='paths';$('tab-paths').setAttribute('aria-selected',String(m==='paths'));if(m==='paths')renderPaths()};
+</script>
+</body>
+</html>
